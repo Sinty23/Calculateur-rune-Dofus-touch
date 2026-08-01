@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculateur de Brisage — Dofus Touch</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚒️</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Calculateur de Brisage <span>Dofus Touch</span></h1>
+    <p class="subtitle">Estimez les runes obtenues en brisant un objet, et leur valeur en kamas.</p>
+  </header>
+
+  <main>
+    <section class="panel" id="item-params">
+      <h2>Paramètres de l'objet</h2>
+      <div class="field-grid">
+        <label>
+          Niveau de l'objet
+          <input type="number" id="input-level" min="1" max="200" value="200" />
+        </label>
+        <label>
+          Nombre d'objets brisés
+          <input type="number" id="input-count" min="1" max="10000" value="1" />
+          <small>max 10 000</small>
+        </label>
+        <label>
+          Coefficient actuel (%)
+          <input type="number" id="input-coeff" min="0" step="0.01" value="3500" />
+        </label>
+        <label>
+          Coefficient de diminution
+          <input type="number" id="input-decrease" min="0" step="0.01" value="84" />
+          <small>à ajuster si le coefficient après brisage semble faux</small>
+        </label>
+      </div>
+      <div class="computed-grid">
+        <div>
+          <span class="computed-label">Coefficient après brisage</span>
+          <span class="computed-value" id="output-after-coeff">—</span>
+        </div>
+        <div>
+          <span class="computed-label">Coefficient moyen utilisé</span>
+          <span class="computed-value" id="output-avg-coeff">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="stat-lines">
+      <h2>Statistiques de l'objet</h2>
+      <p class="hint">Pour calculer le brisage d'un jet précis, entrez la même valeur en Jet min et Jet max.</p>
+      <div class="table-scroll">
+        <table id="lines-table">
+          <thead>
+            <tr>
+              <th>Statistique</th>
+              <th>Jet min</th>
+              <th>Jet max</th>
+              <th>Rune</th>
+              <th>Runes obtenues</th>
+              <th>Prix Ba</th>
+              <th>Prix Pa</th>
+              <th>Prix Ra</th>
+              <th>Gain</th>
+              <th>Gain optimisé</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lines-body"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="8">Total</td>
+              <td id="total-gain">0</td>
+              <td id="total-gain-optimized">0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <button type="button" id="add-line" class="btn-secondary">+ Ajouter une ligne</button>
+      <p class="hint">Conversion des runes : 3 runes Ba → 1 rune Pa, puis 3 runes Pa → 1 rune Ra. Le gain optimisé choisit automatiquement la meilleure option.</p>
+    </section>
+
+    <section class="panel" id="prices">
+      <h2>
+        Prix des runes
+        <button type="button" id="toggle-prices" class="btn-link">afficher / masquer</button>
+      </h2>
+      <div id="prices-content" hidden>
+        <p class="hint">Modifiez les prix pour les adapter au marché de votre serveur. Ils sont sauvegardés automatiquement.</p>
+        <div class="table-scroll">
+          <table id="prices-table">
+            <thead>
+              <tr>
+                <th>Statistique</th>
+                <th>Rune</th>
+                <th>Prix Ba</th>
+                <th>Prix Pa</th>
+                <th>Prix Ra</th>
+              </tr>
+            </thead>
+            <tbody id="prices-body"></tbody>
+          </table>
+        </div>
+        <button type="button" id="reset-prices" class="btn-secondary">Réinitialiser les prix par défaut</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Calculateur non-officiel pour Dofus Touch. Les prix par défaut sont donnés à titre indicatif.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
