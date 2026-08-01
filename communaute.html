@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brisage communautaire — Dofus Touch</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚒️</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Brisage communautaire <span>Dofus Touch</span></h1>
+    <p class="subtitle">Coefficients et prix mis à jour par la communauté, serveur par serveur.</p>
+    <nav class="app-nav">
+      <a href="index.html">← Calculateur solo (objet unique)</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="demo-banner" class="banner" hidden>
+      Mode démo : Firebase n'est pas encore configuré, les données restent uniquement dans ce navigateur
+      et ne sont pas partagées avec les autres joueurs.
+    </div>
+
+    <section class="panel">
+      <h2>Serveur</h2>
+      <label>
+        Choisis ou crée ton serveur
+        <input type="text" id="server-input" list="server-list" placeholder="ex : Dakal" />
+        <datalist id="server-list"></datalist>
+      </label>
+    </section>
+
+    <section class="panel" id="community-items">
+      <h2>Objets <span id="server-label"></span></h2>
+      <p class="hint">Le coefficient et le prix HDV sont propres à chaque serveur. Modifie-les librement, ils sont partagés avec tout le monde.</p>
+      <div class="table-scroll">
+        <table id="items-table">
+          <thead>
+            <tr>
+              <th>Objet</th>
+              <th>Niveau</th>
+              <th>Coefficient (%)</th>
+              <th>Prix HDV</th>
+              <th>Gain estimé</th>
+              <th>ROI</th>
+              <th>Verdict</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+      <button type="button" id="open-add-item" class="btn-secondary">+ Ajouter un objet</button>
+    </section>
+
+    <section class="panel" id="prices">
+      <h2>
+        Prix des runes <span id="server-label-2"></span>
+        <button type="button" id="toggle-prices" class="btn-link">afficher / masquer</button>
+      </h2>
+      <div id="prices-content" hidden>
+        <div class="table-scroll">
+          <table id="prices-table">
+            <thead>
+              <tr>
+                <th>Statistique</th>
+                <th>Rune</th>
+                <th>Prix Ba</th>
+                <th>Prix Pa</th>
+                <th>Prix Ra</th>
+              </tr>
+            </thead>
+            <tbody id="prices-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="item-modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2 id="modal-title">Ajouter un objet</h2>
+      <label>
+        Nom de l'objet
+        <input type="text" id="modal-name" />
+      </label>
+      <label>
+        Niveau
+        <input type="number" id="modal-level" min="1" max="200" value="200" />
+      </label>
+      <div class="table-scroll">
+        <table id="modal-lines-table">
+          <thead>
+            <tr>
+              <th>Statistique</th>
+              <th>Jet min</th>
+              <th>Jet max</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="modal-lines-body"></tbody>
+        </table>
+      </div>
+      <button type="button" id="modal-add-line" class="btn-secondary">+ Ajouter une ligne</button>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="btn-secondary">Annuler</button>
+        <button type="button" id="modal-save" class="btn-primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Calculateur non-officiel pour Dofus Touch. Données soumises par la communauté, sans garantie d'exactitude.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script type="module" src="js/community.js"></script>
+</body>
+</html>

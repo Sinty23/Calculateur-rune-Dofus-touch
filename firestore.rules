@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Objets : définition (nom, niveau, lignes de stats) + coefficients et
+    // prix HDV par serveur, imbriqués dans le même document.
+    match /items/{itemId} {
+      allow read: if true;
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() < 100
+                    && request.resource.data.level is number
+                    && request.resource.data.level >= 1
+                    && request.resource.data.level <= 200
+                    && request.resource.data.lines is list;
+      allow update: if true;
+      allow delete: if false;
+    }
+
+    // Prix des runes, un document par serveur.
+    match /runePrices/{server} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Liste des serveurs connus (alimente l'auto-complétion).
+    match /servers/{server} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
