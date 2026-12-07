@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Patron de rangement – Cartes Pokémon</title>
+<style>
+@page{size:A4;margin:10mm}body{font-family:Arial,sans-serif;margin:0}
+h1{font-size:18px;margin:0 0 4px}p.i{font-size:11px;margin:0 0 8px;color:#444}
+.grid{display:flex;flex-wrap:wrap;gap:4mm}
+.d{width:66mm;height:104mm;position:relative;break-inside:avoid}
+.tab{position:absolute;top:0;height:12mm;width:30mm;border:1px dashed #000;border-bottom:none;border-radius:3mm 3mm 0 0;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.body{position:absolute;top:12mm;left:0;width:66mm;height:92mm;border:1px dashed #000;box-sizing:border-box;padding:4mm;font-size:11px}
+.body b{font-size:16px;display:block;margin-bottom:3mm}.l{border-bottom:1px solid #bbb;height:6mm}
+.page{break-before:page}table{width:100%;border-collapse:collapse;font-size:11px}td,th{border:1px solid #888;padding:3px;height:16px}th{background:#eee}
+</style></head><body>
+<h1>Intercalaires pour boîte de cartes Pokémon</h1>
+<p class="i">Imprimer à 100 % sur papier épais (200 g+), découper sur les pointillés. Format adapté aux cartes sous sleeves (66×92 mm). Les onglets sont décalés pour rester lisibles.</p>
+<div class="grid" id="g"></div>
+<div class="page"><h1>Inventaire de collection</h1><p class="i">N° = numéro imprimé en bas de la carte (ex. 025/165).</p>
+<table><tr><th>Série / Extension</th><th>N°</th><th>Nom</th><th>Type</th><th>Rareté</th><th>Qté</th><th>Emplacement</th></tr><tbody id="t"></tbody></table></div>
+<script>
+const T=[["Plante","#3a9d3a"],["Feu","#e2552b"],["Eau","#2f7fd8"],["Électrique","#d9b400"],["Psy","#9b4fc4"],["Combat","#a8572a"],["Obscurité","#333"],["Métal","#7d8a95"],["Dragon","#b08a1e"],["Incolore","#9a9a9a"],["Dresseurs","#c0392b"],["Énergies","#16a085"],["Rares / Holo","#d4a017"],["Doubles","#555"],["À échanger","#2c3e50"],["Vierge","#666"]];
+document.getElementById('g').innerHTML=T.map(([n,c],i)=>`<div class="d"><div class="tab" style="background:${c};left:${(i%3)*18}mm">${n}</div><div class="body"><b>${n==="Vierge"?"&nbsp;":n}</b>${'<div class="l"></div>'.repeat(10)}</div></div>`).join('');
+document.getElementById('t').innerHTML='<tr>'+'<td></td>'.repeat(7)+'</tr>'.repeat(1);
+document.getElementById('t').innerHTML=Array(32).fill('<tr>'+'<td></td>'.repeat(7)+'</tr>').join('');
+</script></body></html>
