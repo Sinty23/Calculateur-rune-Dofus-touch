@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Patron barquette cartes Pokémon 8×25×5 cm</title>
+<style>
+@page{size:A3 landscape;margin:8mm}body{font-family:Arial,sans-serif;margin:0}
+h1{font-size:18px;margin:0 0 4px}p{font-size:12px;margin:2px 0}
+.sheet{break-after:page}.cut{fill:none;stroke:#000;stroke-width:.4}.fold{stroke:#d00;stroke-width:.4;stroke-dasharray:3 2}
+.lbl{font-size:6px;fill:#555;text-anchor:middle}.flap{fill:#eef;stroke:#000;stroke-width:.4}
+</style></head><body>
+<div class="sheet">
+<h1>Aperçu – barquette 8 × 25 × 5 cm avec intercalaires</h1>
+<svg id="v" viewBox="0 0 400 200" style="width:100%;max-width:1000px"></svg>
+<p><b>Légende :</b> barquette en carton, cartes debout (gris), intercalaires colorés dont les onglets dépassent.</p>
+<p>Capacité estimée : ~400 cartes avec pochettes ou ~750 cartes sans pochette.</p>
+</div>
+<div class="sheet">
+<h1>Patron à l'échelle 1:1 – imprimer en A3 paysage à 100 %</h1>
+<p>Trait noir plein = <b>couper</b> · Tirets rouges = <b>plier</b> vers l'intérieur · Zones bleues = <b>rabats à coller</b> à l'intérieur des petits côtés. Carton de 1 à 2 mm conseillé.</p>
+<p>Vérification : le fond doit mesurer exactement 25 cm × 8 cm.</p>
+<svg viewBox="0 0 400 215" style="width:400mm;height:215mm">
+ <!-- rabats -->
+ <polygon class="flap" points="75,15 60,20 60,60 75,65"/><polygon class="flap" points="325,15 340,20 340,60 325,65"/>
+ <polygon class="flap" points="75,145 60,150 60,190 75,195"/><polygon class="flap" points="325,145 340,150 340,190 325,195"/>
+ <!-- contour -->
+ <polygon class="cut" points="75,15 325,15 325,65 375,65 375,145 325,145 325,195 75,195 75,145 25,145 25,65 75,65"/>
+ <!-- plis -->
+ <line class="fold" x1="75" y1="65" x2="325" y2="65"/><line class="fold" x1="75" y1="145" x2="325" y2="145"/>
+ <line class="fold" x1="75" y1="65" x2="75" y2="145"/><line class="fold" x1="325" y1="65" x2="325" y2="145"/>
+ <line class="fold" x1="75" y1="15" x2="75" y2="65"/><line class="fold" x1="325" y1="15" x2="325" y2="65"/>
+ <line class="fold" x1="75" y1="145" x2="75" y2="195"/><line class="fold" x1="325" y1="145" x2="325" y2="195"/>
+ <text class="lbl" x="200" y="108" style="font-size:9px">FOND 25 × 8 cm</text>
+ <text class="lbl" x="200" y="42">Grand côté 25 × 5 cm</text><text class="lbl" x="200" y="172">Grand côté 25 × 5 cm</text>
+ <text class="lbl" x="50" y="107">Petit côté</text><text class="lbl" x="50" y="114">8 × 5</text>
+ <text class="lbl" x="350" y="107">Petit côté</text><text class="lbl" x="350" y="114">8 × 5</text>
+ <text class="lbl" x="67" y="42" transform="rotate(-90 67 42)">colle</text><text class="lbl" x="333" y="42" transform="rotate(90 333 42)">colle</text>
+ <text class="lbl" x="67" y="172" transform="rotate(-90 67 172)">colle</text><text class="lbl" x="333" y="172" transform="rotate(90 333 172)">colle</text>
+ <!-- règle de contrôle -->
+ <line x1="25" y1="208" x2="125" y2="208" stroke="#000"/><text x="75" y="206" class="lbl">10 cm (contrôle d'échelle)</text>
+</svg>
+<p><b>Montage :</b> 1) Couper le contour. 2) Marquer les plis avec une règle et un stylo vide. 3) Relever les 4 côtés. 4) Coller les rabats bleus à l'intérieur des petits côtés. 5) Option : scotcher les arêtes extérieures.</p>
+</div>
+<script>
+// Aperçu en perspective cavalière (1 unité = 1 mm, profondeur ×0,5 à 30°)
+const s=document.getElementById('v'),k=.5,c=Math.cos(Math.PI/6)*k,sn=Math.sin(Math.PI/6)*k,ox=60,oy=170;
+const P=(x,y,z)=>[ox+x+z*c,oy-y-z*sn];const poly=(pts,f,st='#333')=>s.innerHTML+=`<polygon points="${pts.map(p=>P(...p).join(',')).join(' ')}" fill="${f}" stroke="${st}" stroke-width=".5"/>`;
+const L=250,W=80,H=50;
+poly([[0,0,W],[L,0,W],[L,H,W],[0,H,W]],'#c9a36b');           // paroi arrière
+poly([[0,0,0],[0,0,W],[0,H,W],[0,H,0]],'#b8915a');           // petit côté gauche
+const cols=['#3a9d3a','#e2552b','#2f7fd8','#d9b400','#9b4fc4','#a8572a','#333','#7d8a95','#c0392b','#16a085'];
+let x=6,i=0,n=0;
+while(x<L-4){const z0=7,z1=73,h=88;
+ if(n%11==5&&i<cols.length){poly([[x,0,z0],[x,0,z1],[x,104-12,z1],[x,104-12,z0]],cols[i]);const t=z0+(i%3)*18;poly([[x,92,t],[x,92,t+30],[x,104,t+30],[x,104,t]],cols[i]);i++;}
+ else poly([[x,0,z0],[x,0,z1],[x,h,z1],[x,h,z0]],'#eee','#999');
+ x+=0.55*4;n++;}
+poly([[L,0,0],[L,0,W],[L,H,W],[L,H,0]],'#b8915a');           // petit côté droit
+poly([[0,0,0],[L,0,0],[L,H,0],[0,H,0]],'rgba(214,176,120,.95)');// paroi avant
+s.innerHTML+=`<text x="${ox+L/2}" y="${oy-20}" font-size="9" text-anchor="middle" fill="#5a3d1a">25 cm</text>`;
+</script></body></html>
