@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Boîte 2 rangées à couvercle – 2 plateaux 30 × 40 cm</title>
+<style>
+@page{size:A4 landscape;margin:8mm}body{font-family:Arial,sans-serif;margin:10px;color:#222}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:16px;margin:14px 0 4px}p,li{font-size:13px;margin:3px 0}
+.sheet{break-after:page}svg{background:#fff}
+.lg span{display:inline-block;width:30px;border-top:2px solid;vertical-align:middle;margin:0 4px 0 12px}
+</style></head><body>
+<div class="sheet">
+<h1>Boîte 2 rangées à couvercle – plateau 1 = boîte, plateau 2 = couvercle</h1>
+<svg id="v" viewBox="0 -150 440 440" style="width:100%;max-width:900px"></svg>
+<p><b>Résultat :</b> 2 rangées de <b>8 cm</b> de large × <b>20 cm</b> de long × <b>5 cm</b> de haut, avec des cloisons doubles en accordéon.</p>
+<p><b>Capacité estimée :</b> ~600 cartes par rangée sans pochette, soit environ <b>1 200 cartes</b> (~700 avec pochettes).</p>
+<p><b>Taille finale :</b> environ 18 × 21 × 11 cm couvercle fermé. Le couvercle s'ouvre par l'arrière, comme un coffre.</p>
+</div>
+<div class="sheet">
+<h1>Pièce 1 – la boîte (plateau 1, cotes en cm)</h1>
+<p class="lg"><span style="border-color:#000"></span>couper <span style="border-color:#d00;border-top-style:dashed"></span>pli « vallée » (vers le haut) <span style="border-color:#06c;border-top-style:dotted;border-top-width:3px"></span>pli « montagne » (sommet de cloison) <span style="border-color:#888;border-top-width:8px;opacity:.3"></span>chute à jeter</p>
+<svg id="p" viewBox="-30 -30 450 360" style="width:100%;max-width:1000px"></svg>
+<h2>Montage</h2>
+<ol>
+<li>Découper le fond du plateau (30 × 40 cm) et y tracer le patron : 36 cm dans le sens des 40 cm, 30 cm dans l'autre. Il reste une bande de 4 cm.</li>
+<li>Couper les traits noirs et retirer les chutes grises (les 4 coins de chaque bout de cloison).</li>
+<li>Marquer tous les plis à la règle avec un stylo vide.</li>
+<li>Plier en accordéon : chaque cloison monte (pli vallée), fait un sommet (pli montagne), redescend. Coller les deux faces de chaque cloison entre elles.</li>
+<li>Relever les deux bords extérieurs (5 cm) : ce sont les côtés de la boîte.</li>
+<li>Relever les rabats de bout de chaque rangée (5 cm) et coller leurs petites languettes contre les cloisons / côtés.</li>
+</ol>
+<p>Si le carton fait plus de 3 mm, ajoute 3 mm de jeu à chaque fond de rangée (8,3 cm) : la largeur totale passe à 36,6 cm, ça rentre toujours.</p>
+</div>
+<script>
+const NS=(t,a,par)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);par.appendChild(e);return e};
+// ---- patron (mm) ----
+const p=document.getElementById('p'),R=2,B=80,H=50,Y0=50,Y1=250,YE=300,T=15;
+// segments x
+let x=0,segs=[];segs.push(['W',0,H]);x=H;
+for(let i=0;i<R;i++){segs.push(['B',x,x+B]);x+=B;if(i<R-1){segs.push(['C',x,x+2*H]);x+=2*H;}}
+segs.push(['W',x,x+H]);const XW=x+H;
+// chutes
+segs.forEach(([t,a,b])=>{if(t!=='B'){[[0,Y0],[Y1,YE]].forEach(([y0,y1])=>NS('rect',{x:a,y:y0,width:b-a,height:y1-y0,fill:'#ccc'},p));}});
+// pièce (fond blanc)
+const cut=[],fold=[],mount=[];
+segs.forEach(([t,a,b])=>{
+ if(t==='B'){
+  NS('rect',{x:a,y:0,width:b-a,height:YE,fill:'#fff'},p);
+  [[0,1],[YE,-1]].forEach(([ye,d])=>{const yi=ye+d*H;
+   cut.push([a,ye,b,ye]);
+   // languettes
+   [[a,-1],[b,1]].forEach(([xe,s])=>{const pts=[[xe,ye],[xe+s*T,ye+d*6],[xe+s*T,yi-d*6],[xe,yi]];NS('polygon',{points:pts.map(q=>q.join(',')).join(' '),fill:'#fff'},p);for(let k=0;k<3;k++)cut.push([...pts[k],...pts[k+1]]);fold.push([xe,ye,xe,yi]);});
+   fold.push([a,yi,b,yi]);});
+  fold.push([a,Y0,a,Y1],[b,Y0,b,Y1]);
+ }else{NS('rect',{x:a,y:Y0,width:b-a,height:Y1-Y0,fill:'#fff'},p);cut.push([a,Y0,b,Y0],[a,Y1,b,Y1]);if(t==='C')mount.push([(a+b)/2,Y0,(a+b)/2,Y1]);}
+});
+cut.push([0,Y0,0,Y1],[XW,Y0,XW,Y1]);
+const L=(arr,st)=>arr.forEach(l=>NS('line',Object.assign({x1:l[0],y1:l[1],x2:l[2],y2:l[3]},st),p));
+L(cut,{stroke:'#000','stroke-width':1.6});L(fold,{stroke:'#d00','stroke-width':1.2,'stroke-dasharray':'6 4'});L(mount,{stroke:'#06c','stroke-width':1.6,'stroke-dasharray':'2 3'});
+const tx=(x,y,s,sz=11,rot=0,c='#333')=>{const e=NS('text',{x,y,'font-size':sz,'text-anchor':'middle',fill:c,transform:rot?`rotate(${rot} ${x} ${y})`:''},p);e.textContent=s;};
+segs.forEach(([t,a,b])=>{const m=(a+b)/2;
+ if(t==='B'){tx(m,150,'FOND',13);tx(m,166,'8 × 20',11);tx(m,28,'bout 5',10);tx(m,282,'bout 5',10);}
+ if(t==='W'){tx(m,150,'côté 5',10,-90);}
+ if(t==='C'){tx(m-25,150,'cloison 5',10,-90);tx(m+25,150,'cloison 5',10,-90);}
+});
+// cotes
+const cote=(x1,y1,x2,y2,s,off)=>{NS('line',{x1,y1,x2,y2,stroke:'#080','stroke-width':.8},p);tx((x1+x2)/2+(off||0),(y1+y2)/2-4,s,11,0,'#080');};
+let px=0;segs.forEach(([t,a,b])=>{cote(a,-14,b,-14,((b-a)/10)+'');});
+cote(0,-26,XW,-26,'36 cm au total');
+NS('line',{x1:XW+18,y1:0,x2:XW+18,y2:YE,stroke:'#080','stroke-width':.8},p);tx(XW+30,150,'30 cm',11,90,'#080');
+tx(XW+12,25,'5',10,0,'#080');tx(XW+12,150,'20',10,0,'#080');tx(XW+12,280,'5',10,0,'#080');
+// ---- visuel 3D ----
+const v=document.getElementById('v'),c=Math.cos(Math.PI/6)*.5,sn=Math.sin(Math.PI/6)*.5,ox=40,oy=250,S=1.1;
+const P=(x,y,z)=>[ox+(x+z*c)*S,oy-(y+z*sn)*S];const poly=(pts,f,st='#5a3d1a')=>NS('polygon',{points:pts.map(q=>P(...q).join(',')).join(' '),fill:f,stroke:st,'stroke-width':.5},v);
+const Ln=200,RW=86,Dp=R*RW,Hh=50;
+const cols=['#3a9d3a','#e2552b','#2f7fd8','#d9b400','#9b4fc4','#a8572a','#333','#7d8a95','#c0392b'];
+poly([[0,0,Dp],[Ln,0,Dp],[Ln,Hh,Dp],[0,Hh,Dp]],'#c9a36b');
+poly([[0,0,0],[0,0,Dp],[0,Hh,Dp],[0,Hh,0]],'#b8915a');
+let ci=0;
+for(let r=R-1;r>=0;r--){const z0=r*RW+10,z1=z0+66;let n=0;
+ for(let x=6;x<Ln-4;x+=2.4,n++){
+  if(n%25==8){const f=cols[ci++%cols.length];poly([[x,0,z0],[x,0,z1],[x,92,z1],[x,92,z0]],f,'#222');const t=z0+(ci%3)*18;poly([[x,92,t],[x,92,t+30],[x,104,t+30],[x,104,t]],f,'#222');}
+  else poly([[x,0,z0],[x,0,z1],[x,88,z1],[x,88,z0]],'#eee','#aaa');}
+ const zw=r*RW; // cloison double / bord avant
+ poly([[0,0,zw],[Ln,0,zw],[Ln,Hh,zw],[0,Hh,zw]],r==0?'rgba(214,176,120,.97)':'rgba(201,163,107,.97)');
+ poly([[0,Hh,zw],[Ln,Hh,zw],[Ln,Hh,zw+6],[0,Hh,zw+6]],'#b8915a');
+}
+poly([[Ln,0,0],[Ln,0,Dp],[Ln,Hh,Dp],[Ln,Hh,0]],'#b8915a');
+NS('text',{x:P(Ln/2,20,0)[0],y:P(Ln/2,20,0)[1],'font-size':12,'text-anchor':'middle',fill:'#5a3d1a'},v).textContent='2 rangées de 8 × 20 cm';
+
+// couvercle ouvert (charnière sur le bout arrière)
+{const hy=108,top=hy+212,zz=Dp+6;
+poly([[Ln,hy,zz],[Ln-60,hy,zz],[Ln-60,top,zz],[Ln,top,zz]],'#b8915a');
+poly([[Ln,50,-3],[Ln,50,zz],[Ln,hy,zz],[Ln,hy,-3]],'#c9a36b');
+poly([[Ln,hy,-3],[Ln,hy,zz],[Ln,top,zz],[Ln,top,-3]],'#d6b078');
+poly([[Ln,top,-3],[Ln,top,zz],[Ln-60,top,zz],[Ln-60,top,-3]],'#c09060');
+poly([[Ln,hy,-3],[Ln-60,hy,-3],[Ln-60,top,-3],[Ln,top,-3]],'rgba(184,145,90,.9)');
+NS('text',{x:P(Ln+2,hy+110,90)[0],y:P(Ln,hy+110,90)[1],'font-size':11,'text-anchor':'middle',fill:'#5a3d1a'},v).textContent='couvercle';}
+</script><div class="sheet">
+<h1>Pièce 2 – le couvercle à charnière (plateau 2, cotes en cm)</h1>
+<p>Les cartes et les intercalaires dépassent de la boîte (jusqu'à 10,4 cm) : le couvercle monte donc à <b>10,8 cm</b> pour fermer sans les écraser. Le patron fait <b>29,8 × 37 cm</b>, il tient dans le fond du 2ᵉ plateau (30 × 40).</p>
+<svg id="q" viewBox="-30 -45 390 460" style="width:100%;max-width:700px"></svg>
+<h2>Montage du couvercle</h2>
+<ol>
+<li>Couper le contour, marquer les plis.</li>
+<li>Plier les 2 côtés et l'avant vers le bas (6 cm). Coller les languettes de l'avant à l'intérieur des côtés.</li>
+<li>Plier le panneau arrière (5,8 cm) vers le bas, coller ses languettes à l'intérieur des côtés.</li>
+<li>Plier la bande de collage (4 cm) vers l'intérieur et la <b>coller contre l'extérieur du bout arrière de la boîte</b>, bord du haut aligné avec le haut de la boîte. Le pli entre le panneau arrière et le dessus sert de charnière.</li>
+<li>Astuce : un morceau de scotch large le long de la charnière la rend plus solide.</li>
+</ol>
+</div>
+<script>
+{const q=document.getElementById('q');
+const TW=178,TD=212,SK=60,BP=58,GL=40,TB=15;
+const X0=SK,X1=SK+TW,Y0=GL+BP,Y1=Y0+TD,Y2=Y1+SK,XW=X1+SK;
+const N=(t,a)=>NS(t,a,q),cut=[],fold=[];
+const outline=[[X0,0],[X1,0],[X1,GL],[X1+TB,GL+6],[X1+TB,Y0-4],[X1,Y0],[XW,Y0],[XW,Y1],[X1,Y1],[X1+TB,Y1+5],[X1+TB,Y2-5],[X1,Y2],[X0,Y2],[X0-TB,Y2-5],[X0-TB,Y1+5],[X0,Y1],[0,Y1],[0,Y0],[X0,Y0],[X0-TB,Y0-4],[X0-TB,GL+6],[X0,GL]];
+N('rect',{x:0,y:0,width:XW,height:Y2,fill:'#ccc'});
+N('polygon',{points:outline.map(p=>p.join(',')).join(' '),fill:'#fff',stroke:'#000','stroke-width':1.6});
+[[X0,GL,X1,GL],[X0,Y0,X1,Y0],[X0,Y1,X1,Y1],[X0,Y0,X0,Y1],[X1,Y0,X1,Y1],[X0,GL,X0,Y0],[X1,GL,X1,Y0],[X0,Y1,X0,Y2],[X1,Y1,X1,Y2]].forEach(l=>N('line',{x1:l[0],y1:l[1],x2:l[2],y2:l[3],stroke:'#d00','stroke-width':1.2,'stroke-dasharray':'6 4'}));
+const T=(x,y,t,sz=11,r=0,c='#333')=>{N('text',{x,y,'font-size':sz,'text-anchor':'middle',fill:c,transform:r?`rotate(${r} ${x} ${y})`:''}).textContent=t};
+const m=(X0+X1)/2;
+T(m,24,'bande de collage 4 (sur la boîte)',10);T(m,GL+33,'panneau arrière 5,8 → charnière',10);
+T(m,(Y0+Y1)/2,'DESSUS',14);T(m,(Y0+Y1)/2+16,'17,8 × 21,2',11);T(m,Y1+35,'avant 6',10);
+T(SK/2,(Y0+Y1)/2,'côté 6',10,-90);T(X1+SK/2,(Y0+Y1)/2,'côté 6',10,-90);
+const C=(x1,y1,x2,y2,t,tx,ty,r=0)=>{N('line',{x1,y1,x2,y2,stroke:'#080','stroke-width':.8});T(tx,ty,t,11,r,'#080')};
+C(0,-14,SK,-14,'6',SK/2,-18);C(X0,-14,X1,-14,'17,8',m,-18);C(X1,-14,XW,-14,'6',X1+SK/2,-18);C(0,-26,XW,-26,'29,8 cm',XW/2,-29);
+const xr=XW+16;N('line',{x1:xr,y1:0,x2:xr,y2:Y2,stroke:'#080','stroke-width':.8});
+T(xr+10,GL/2+4,'4',10,0,'#080');T(xr+12,Y0-25,'5,8',10,0,'#080');T(xr+12,(Y0+Y1)/2,'21,2',10,0,'#080');T(xr+10,Y1+33,'6',10,0,'#080');T(xr+28,Y2/2,'37 cm',11,90,'#080');}
+</script>
+</body></html>
